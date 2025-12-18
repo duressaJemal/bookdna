@@ -43,11 +43,18 @@ def waitlist_view(request):
                 recipient_list=[email],
             )
 
-        message = (
-            "Please click the link in the confirmation email "
-            "to confirm your application to the beta.\n\n"
-            "We will be in touch soon!"
-        )
+            message = (
+                "Please click the link in the confirmation email "
+                "to confirm your application to the beta.\n\n"
+                "We will be in touch soon!"
+            )
+
+        else:
+            # Existing user
+            if not obj.is_confirmed:
+                message = "You already signed up! Please check your email for the confirmation link." # We can add resend functionality for unconfirmed users
+            else:
+                message = "You are already confirmed and on the waitlist. Thank you!"
 
      
     return render(

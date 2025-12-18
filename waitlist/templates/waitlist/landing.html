@@ -1,89 +1,127 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book DNA Beta</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background-color: #f5f7fa;
-        }
-        .main-card {
-            background-color: #ffffff;
-            border-radius: 12px;
-            padding: 2rem;
-            max-width: 500px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-        .footer {
-            margin-top: auto;
-            text-align: center;
-            padding: 1rem;
-        }
-        .footer hr {
-            margin-bottom: 1rem;
-        }
-        .email-input-group .form-control {
-            border-radius: 25px 0 0 25px;
-        }
-        .email-input-group .btn {
-            border-radius: 0 25px 25px 0;
-        }
-        .bg-circle {
+        .bg {
             position: absolute;
-            top: -50px;
-            left: -50px;
-            width: 300px;
-            height: 300px;
-            background-color: rgba(200, 230, 255, 0.3);
-            border-radius: 50%;
+            inset: 0;
             z-index: -1;
+            overflow: hidden;
+        }
+
+        .ellipse {
+            position: absolute;
+            border-radius: 50%;
+        }
+
+        .ellipse-left {
+            width: 100vw;
+            height: 100vw;
+            background: rgba(0, 95, 255, 0.08);
+            top: -65vw;
+            left: -30vw;
+        }
+
+        .ellipse-right {
+            width: 100vw;
+            height: 100vw;
+            background: rgba(51, 178, 97, 0.12);
+            top: -75vw;
+            right: -50vw;
+        }
+
+        .main-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 2rem;
+            max-width: 420px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            margin-top: 2.5rem;
+        }
+
+        .main-card--message {
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .btn-custom {
+            background-color: rgba(84, 119, 178, 1);
+            color: white;
         }
     </style>
+
 </head>
-<body>
-    <div class="container position-relative d-flex flex-column align-items-center justify-content-center" style="min-height: 90vh;">
-        <div class="bg-circle"></div>
 
-        <!-- Header -->
-        <header class="text-center mb-5">
-            <h1 class="fw-bold">Book DNA <span class="badge bg-secondary">Beta</span></h1>
-            <p class="fs-4 mt-3">Like Goodreads but <strong>smarter</strong> and more <strong>personalized</strong>.</p>
-        </header>
+<body class="h-100 min-vh-100 d-flex flex-column">
+    <!-- Background shapes -->
+    <div class="bg">
+        <div class="ellipse ellipse-left"></div>
+        <div class="ellipse ellipse-right"></div>
+    </div>
 
-        <!-- Apply for early access card -->
-        <div class="main-card text-center">
-            <h4 class="fw-bold mb-2">Apply for early access</h4>
-            <p class="mb-3">We’re inviting a small group of passionate readers to shape the future of book discovery.</p>
+    <!-- Header -->
+    <header class="container d-flex justify-content-between align-items-start pt-3">
+
+        <div class="brand">
+            <!-- Optional logo SVG here -->
+
+            <span>Book DNA</span>
+            <span class="beta-badge">Beta</span>
+        </div>
+        <button class="btn btn-outline-dark rounded-pill px-4">
+            Sign In
+        </button>
+    </header>
+
+    <main class="container d-flex flex-column flex-grow-1">
+        <h1 class="fw-light fs-2">
+            Like Goodreads but <strong class="fw-bold">smarter</strong><br />
+            and more <strong class="fw-bold">personalized</strong>.
+        </h1>
+
+        <div class="main-card {% if message %}main-card--message{% endif %}">
+
+            {%if message %}
+            <p>{{message|linebreaks}}</p>
+            {% else %}
+            <h5 class="fw-bold mb-2">Apply for early access</h5>
+            <p class="mb-3">
+                We’re inviting a small group of passionate readers to shape the future of
+                book discovery.
+            </p>
+
             <form method="POST" action="{% url 'waitlist' %}">
                 {% csrf_token %}
                 <div class="input-group email-input-group">
-                    <input type="email" name="email" class="form-control" placeholder="Email address" required>
-                    <button type="submit" class="btn btn-primary">Get Early Access</button>
+                    <input type="email" name="email" class="form-control rounded-pill" placeholder="Email address"
+                        required />
+                    <button type="submit" class="btn btn-custom rounded-pill ms-3">
+                        Get Early Access
+                    </button>
                 </div>
             </form>
 
-            <!-- Feedback messages -->
-            {% if message %}
-                <div class="alert alert-success mt-3">{{ message }}</div>
-            {% elif error %}
-                <div class="alert alert-danger mt-3">{{ error }}</div>
             {% endif %}
         </div>
-    </div>
+
+    </main>
+
 
     <!-- Footer -->
-    <footer class="footer">
-        <hr>
-        <!-- Replace with SVG from Figma -->
-        <img src="{% static 'images/girl-sleeping.svg' %}" alt="Girl Sleeping">
+    <footer class="footer flex-shrink-0">
+        <hr style="border: 0; border-top: 5px solid black;">
+        <img src="{% static 'waitlist/images/frame.png' %}" alt="Girl Sleeping">
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
