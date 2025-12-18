@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.core.mail import send_mail
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
@@ -59,5 +59,13 @@ def waitlist_view(request):
     )
 
 def confirm_email_view(request, token):
-    pass
+    application = get_object_or_404(BetaApplication, confirmation_token=token)
+
+    if not application.is_confirmed:
+        application.is_confirmed = True
+        application.confirmed_at = timezone.now()
+        application.save()
+    
+    return render(request, "waitlist/confirmed.html")
+    
 

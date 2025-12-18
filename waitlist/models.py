@@ -3,7 +3,7 @@ from django.db import models
 from .utils import generate_token
 
 class BetaApplication(models.Model):
-    
+
     email = models.EmailField(unique=True)
     is_confirmed = models.BooleanField(default=False)
     confirmation_token = models.CharField(max_length=64, unique=True)
